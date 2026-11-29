@@ -1,0 +1,7 @@
+{
+  "name": "indz-document-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Збірка пояснювальної записки ІНДЗ (DOCX + PDF через LibreOffice)",
+  "dependencies": { "docx": "9.8.1", "jszip": "3.10.1" }
+}

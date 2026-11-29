@@ -1,0 +1,4 @@
+S1 summary/paired saved: 800 рядків результатів
+S2 summary/paired saved: 2400 рядків результатів
+S3 summary/paired saved: 4800 рядків результатів
+S4 summary/paired saved: 1600 рядків результатів

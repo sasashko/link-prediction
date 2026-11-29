@@ -1,0 +1,42 @@
+test_clustered_graph_is_predictable (tests.test_evaluate.TestEvaluateGraph.test_clustered_graph_is_predictable)
+У кільцевій ґратці (WS, p = 0) приховане ребро має спільних сусідів: AUC близький до 1. ... ok
+test_reproducible_for_fixed_seeds (tests.test_evaluate.TestEvaluateGraph.test_reproducible_for_fixed_seeds) ... ok
+test_returns_all_algorithms_for_scenario_a (tests.test_evaluate.TestEvaluateGraph.test_returns_all_algorithms_for_scenario_a) ... ok
+test_decomposition_identity_on_random_graph (tests.test_evaluate.TestMetrics.test_decomposition_identity_on_random_graph)
+Тотожність (2.6): AUC = (1 + q+ - q-)/2 + q+ q- (a - 1/2) для CN. ... ok
+test_perfect_and_constant_scorers (tests.test_evaluate.TestMetrics.test_perfect_and_constant_scorers) ... ok
+test_pk100_is_nan_when_too_few_positives (tests.test_evaluate.TestMetrics.test_pk100_is_nan_when_too_few_positives) ... ok
+test_precision_at_k_basic_and_ties (tests.test_evaluate.TestMetrics.test_precision_at_k_basic_and_ties) ... ok
+test_random_negatives_are_non_edges (tests.test_evaluate.TestNegatives.test_random_negatives_are_non_edges) ... ok
+test_twohop_negatives_have_distance_two (tests.test_evaluate.TestNegatives.test_twohop_negatives_have_distance_two) ... ok
+test_twohop_negatives_in_graph_with_no_candidates (tests.test_evaluate.TestNegatives.test_twohop_negatives_in_graph_with_no_candidates) ... ok
+test_degenerate_graph_without_edges (tests.test_evaluate.TestSplit.test_degenerate_graph_without_edges) ... ok
+test_hidden_edges_are_distinct (tests.test_evaluate.TestSplit.test_hidden_edges_are_distinct) ... ok
+test_hidden_edges_are_removed_and_counted (tests.test_evaluate.TestSplit.test_hidden_edges_are_removed_and_counted) ... ok
+test_same_seed_same_split_and_different_seed_differs (tests.test_evaluate.TestSplit.test_same_seed_same_split_and_different_seed_differs) ... ok
+test_ba_has_hubs (tests.test_graphs.TestGenerators.test_ba_has_hubs) ... ok
+test_edge_count_is_identical_for_all_models (tests.test_graphs.TestGenerators.test_edge_count_is_identical_for_all_models) ... ok
+test_same_seed_is_deterministic (tests.test_graphs.TestGenerators.test_same_seed_is_deterministic) ... ok
+test_sbm_ratio_one_has_no_block_structure_in_edges (tests.test_graphs.TestGenerators.test_sbm_ratio_one_has_no_block_structure_in_edges) ... ok
+test_ws_without_rewiring_is_regular (tests.test_graphs.TestGenerators.test_ws_without_rewiring_is_regular) ... ok
+test_gini_bounds (tests.test_graphs.TestHelpers.test_gini_bounds) ... ok
+test_largest_component (tests.test_graphs.TestHelpers.test_largest_component) ... ok
+test_complete_graph_common_neighbours (tests.test_predictors.TestBoundary.test_complete_graph_common_neighbours) ... ok
+test_jc_in_unit_interval (tests.test_predictors.TestBoundary.test_jc_in_unit_interval) ... ok
+test_no_common_neighbour_gives_zero_except_pa (tests.test_predictors.TestBoundary.test_no_common_neighbour_gives_zero_except_pa) ... ok
+test_path_of_length_two_uses_degree_two_weight (tests.test_predictors.TestBoundary.test_path_of_length_two_uses_degree_two_weight) ... ok
+test_star_center_degree_defines_aa (tests.test_predictors.TestBoundary.test_star_center_degree_defines_aa) ... ok
+test_twins_have_jaccard_one (tests.test_predictors.TestBoundary.test_twins_have_jaccard_one) ... ok
+test_empty_set_of_pairs (tests.test_predictors.TestDegenerate.test_empty_set_of_pairs) ... ok
+test_graph_without_edges (tests.test_predictors.TestDegenerate.test_graph_without_edges) ... ok
+test_isolated_vertices_do_not_produce_nan (tests.test_predictors.TestDegenerate.test_isolated_vertices_do_not_produce_nan) ... ok
+test_chunking_does_not_change_scores (tests.test_predictors.TestTypical.test_chunking_does_not_change_scores) ... ok
+test_matches_networkx_on_random_graph (tests.test_predictors.TestTypical.test_matches_networkx_on_random_graph) ... ok
+test_pair_1_5_hand_computed (tests.test_predictors.TestTypical.test_pair_1_5_hand_computed) ... ok
+test_pairs_1_6_and_2_7_differ_in_jc_and_aa (tests.test_predictors.TestTypical.test_pairs_1_6_and_2_7_differ_in_jc_and_aa) ... ok
+test_symmetry (tests.test_predictors.TestTypical.test_symmetry) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.467s
+
+OK

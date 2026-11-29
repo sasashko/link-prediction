@@ -1,0 +1,4 @@
+ER   max|Δ| -> CN: 0.0e+00  JC: 0.0e+00  AA: 0.0e+00  RA: 0.0e+00  PA: 0.0e+00
+WS   max|Δ| -> CN: 0.0e+00  JC: 0.0e+00  AA: 4.4e-16  RA: 5.6e-17  PA: 0.0e+00
+BA   max|Δ| -> CN: 0.0e+00  JC: 0.0e+00  AA: 1.1e-16  RA: 5.6e-17  PA: 0.0e+00
+SBM  max|Δ| -> CN: 0.0e+00  JC: 0.0e+00  AA: 2.2e-16  RA: 0.0e+00  PA: 0.0e+00
