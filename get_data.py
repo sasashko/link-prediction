@@ -1,4 +1,3 @@
-"""get_data.py -- завантажує публічні набори даних для додаткової серії S4 (потрібен інтернет)."""
 import os, urllib.request
 os.makedirs("data", exist_ok=True); os.makedirs("data2", exist_ok=True)
 MUSAE = "https://raw.githubusercontent.com/benedekrozemberczki/karateclub/master/dataset/node_level/{}/edges.csv"

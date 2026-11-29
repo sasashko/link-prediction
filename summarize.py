@@ -1,4 +1,3 @@
-"""summarize.py -- зведені таблиці: середнє, стандартне відхилення, 95% ДІ, парні різниці, кореляції."""
 import sys, numpy as np, pandas as pd
 from scipy import stats
 
@@ -45,7 +44,7 @@ def paired(res, metric="auc"):
 
 if __name__ == "__main__":
     for s in sys.argv[1:]:
-        res = pd.read_csv(f"results_{s}.csv")
-        summary(res).to_csv(f"summary_{s}.csv", index=False)
-        paired(res).to_csv(f"paired_{s}.csv", index=False)
+        res = pd.read_csv(f"results/results_{s}.csv")
+        summary(res).to_csv(f"results/summary_{s}.csv", index=False)
+        paired(res).to_csv(f"results/paired_{s}.csv", index=False)
         print(s, "summary/paired saved:", len(res), "рядків результатів")

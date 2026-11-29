@@ -1,4 +1,3 @@
-"""deg_check.py -- середній ступінь кінців пар у H (S1): позитиви/негативи сценаріїв A і B."""
 import numpy as np, pandas as pd
 from graphs import generate
 import evaluate as E, predictors as P
@@ -20,4 +19,4 @@ for m, kw in [("ER", {}), ("WS", dict(p=0.1)), ("BA", {}), ("SBM", dict(ratio=20
                          kH_posA=f(pos), kH_negA=f(negA), kH_posB=f(posB), kH_negB=f(negB),
                          pa_posA=g(pos), pa_negA=g(negA), pa_posB=g(posB), pa_negB=g(negB), nB=nB))
     print(m, flush=True)
-pd.DataFrame(rows).to_csv("deg_check.csv", index=False)
+pd.DataFrame(rows).to_csv("results/deg_check.csv", index=False)

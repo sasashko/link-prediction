@@ -1,22 +1,9 @@
-"""
-graphs.py -- генерація мереж чотирьох моделей з однаковими n і m та обчислення їхніх характеристик.
-
-Усі моделі повертають простий неорієнтований граф (без петель і кратних ребер) у вигляді
-розрідженої матриці суміжності scipy.sparse.csr_matrix.
-Для кожної моделі кількість ребер дорівнює M_TARGET = AVG_DEG * n / 2 ТОЧНО:
-  ER   -- рівномірний вибір m різних пар (модель G(n, m));
-  WS   -- Watts-Strogatz з k = AVG_DEG (кількість ребер n*k/2 зберігається при перепідключенні);
-  BA   -- Barabasi-Albert з m_attach = AVG_DEG/2 дає n*m_attach - m_attach^2 ребер; відсутні
-          (m_attach^2 = 25 ребер) додаються за тим самим правилом, пропорційно до ступеня;
-  SBM  -- 4 рівні блоки; кількості ребер усередині/між блоками фіксовані (мікроканонічний
-          варіант SBM), щоб загальне m збігалося точно. Параметр -- відношення p_in/p_out.
-"""
 import numpy as np
 import scipy.sparse as sp
 import networkx as nx
 from scipy.sparse.csgraph import connected_components, dijkstra
 
-AVG_DEG = 10          # середній ступінь для всіх синтетичних мереж
+AVG_DEG = 10          
 
 
 def m_target(n):
@@ -33,7 +20,6 @@ def to_csr(rows, cols, n):
 
 
 def _unique_pairs(n, m, rng, accept):
-    """Вибирає m різних неупорядкованих пар (i<j), для яких accept(i, j) істинне."""
     got = set()
     while len(got) < m:
         need = m - len(got)

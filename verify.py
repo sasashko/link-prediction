@@ -1,4 +1,3 @@
-"""verify.py -- звірка власних реалізацій із готовими функціями NetworkX."""
 import numpy as np, networkx as nx, scipy.sparse as sp
 import predictors as P
 from graphs import generate

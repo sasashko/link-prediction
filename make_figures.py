@@ -1,4 +1,3 @@
-"""make_figures.py -- графіки і кореляційна таблиця за збереженими результатами."""
 import os, sys, numpy as np, pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -15,7 +14,7 @@ MET = {"auc": "ROC-AUC", "ap": "AP", "pk": "Precision@K (K = число спра
 
 
 def load(s):
-    return pd.read_csv(f"summary_{s}.csv"), pd.read_csv(f"results_{s}.csv"), pd.read_csv(f"graphs_{s}.csv")
+    return pd.read_csv(f"results/summary_{s}.csv"), pd.read_csv(f"results/results_{s}.csv"), pd.read_csv(f"results/graphs_{s}.csv")
 
 
 def bars(ax, S, groups, metric, algos, labels=None):
@@ -101,7 +100,7 @@ def correlations():
                 rho, p = stats.spearmanr(d[ch], d["auc"])
                 rows.append(dict(algorithm=algo, characteristic=ch, n_settings=len(d), spearman=rho, p_value=p))
     C = pd.DataFrame(rows)
-    C.to_csv("correlations_S1S2.csv", index=False)
+    C.to_csv("results/correlations_S1S2.csv", index=False)
     return C, R[R.scenario == "A"], G
 
 
@@ -147,7 +146,7 @@ def fig_s3():
 
 def fig_time():
     """Час за даними timing.csv (окремий «тихий» запуск; час у S3 вимірювався під паралельним навантаженням)."""
-    T = pd.read_csv("timing.csv")
+    T = pd.read_csv("results/timing.csv")
     S, _, _ = load("S3")
     fig, axs = plt.subplots(1, 3, figsize=(14, 3.9))
     for ax, impl, ttl in [(axs[0], "networkx", "NetworkX (еталонна реалізація)"), (axs[1], "sparse", "Розріджені матриці (власна реалізація)")]:
@@ -177,7 +176,7 @@ def fig_time():
                              auc_A=q.loc[(m, a)], auc_B=S[(S.scenario == "B") & (S.n == S.n.max()) & (S.group == m) & (S.algorithm == a)].auc_mean.iloc[0],
                              us_per_pair_networkx=big.loc[(m, a)],
                              us_per_pair_sparse=T[(T.implementation == "sparse") & (T.n == T.n.max()) & (T.model == m) & (T.algorithm == a)].us_per_pair.mean()))
-    pd.DataFrame(rows).to_csv("tradeoff_n16000.csv", index=False)
+    pd.DataFrame(rows).to_csv("results/tradeoff_n16000.csv", index=False)
 
 
 # ---------------------------------------------------------------- рис. 10-11: реальні мережі

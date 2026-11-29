@@ -14,7 +14,7 @@ class TestTypical(unittest.TestCase):
         self.H = toy()
 
     def test_pair_1_5_hand_computed(self):
-        pr = pairs((0, 4))                       # пара (1, 5): спільні сусіди 2 і 3, ступені 3 і 4
+        pr = pairs((0, 4))                       
         self.assertEqual(P.score("CN", self.H, pr)[0], 2)
         self.assertAlmostEqual(P.score("JC", self.H, pr)[0], 2 / 5)
         self.assertAlmostEqual(P.score("AA", self.H, pr)[0], 1 / math.log(3) + 1 / math.log(4))
@@ -22,11 +22,11 @@ class TestTypical(unittest.TestCase):
         self.assertEqual(P.score("PA", self.H, pr)[0], 3 * 4)
 
     def test_pairs_1_6_and_2_7_differ_in_jc_and_aa(self):
-        pr = pairs((0, 5), (1, 6))               # (1, 6) і (2, 7): CN = 1 в обох
+        pr = pairs((0, 5), (1, 6))               
         cn = P.score("CN", self.H, pr); jc = P.score("JC", self.H, pr); aa = P.score("AA", self.H, pr)
         self.assertEqual(list(cn), [1, 1])
         self.assertAlmostEqual(aa[0], 1 / math.log(3)); self.assertAlmostEqual(aa[1], 1 / math.log(4))
-        self.assertGreater(aa[0], aa[1])         # спільний сусід меншого ступеня важить більше
+        self.assertGreater(aa[0], aa[1])         
         self.assertAlmostEqual(jc[0], 1 / 5); self.assertAlmostEqual(jc[1], 1 / 4)
 
     def test_symmetry(self):

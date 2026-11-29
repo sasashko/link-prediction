@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
-"""check_claims.py: звіряє числа, наведені в тексті ІНДЗ, із вихідними CSV (запуск із каталогу проєкту)."""
 import pandas as pd, numpy as np, sys
-S = {k: pd.read_csv(f'summary_{k}.csv') for k in ['S1', 'S2', 'S3', 'S4']}
-P1 = pd.read_csv('paired_S1.csv'); P4 = pd.read_csv('paired_S4.csv'); T = pd.read_csv('timing.csv')
-R3 = pd.read_csv('results_S3.csv'); C = pd.read_csv('correlations_S1S2.csv'); G2 = pd.read_csv('graphs_S2.csv')
+S = {k: pd.read_csv(f'results/summary_{k}.csv') for k in ['S1', 'S2', 'S3', 'S4']}
+P1 = pd.read_csv('results/paired_S1.csv'); P4 = pd.read_csv('results/paired_S4.csv'); T = pd.read_csv('results/timing.csv')
+R3 = pd.read_csv('results/results_S3.csv'); C = pd.read_csv('results/correlations_S1S2.csv'); G2 = pd.read_csv('results/graphs_S2.csv')
 rows = []
 def auc(s, grp, sc, alg, pv=None, metric='auc_mean'):
     d = S[s]; q = d[(d.group == grp) & (d.scenario == sc) & (d.algorithm == alg)]
@@ -56,8 +55,8 @@ for ch, t in [('avg_clustering',1.00),('transitivity',.99),('modularity',.92),('
     add(f'Спірмен CN, {ch}', t, float(C[(C.algorithm=='CN')&(C.characteristic==ch)].spearman.iloc[0]), .006)
 # тотожність і ступені
 try:
-    D = pd.read_csv('decomp_check.csv'); rows.append(('Тотожність: випадків', 1280, len(D), 'ТАК' if len(D) == 1280 else 'НІ')); rows.append(('Тотожність: max|Δ|, ≤2,2e-16', 2.2e-16, float(D.abs_err.max()), 'ТАК' if D.abs_err.max() <= 2.3e-16 else 'НІ'))
-    g = pd.read_csv('deg_check.csv').groupby('group').mean(numeric_only=True)
+    D = pd.read_csv('results/decomp_check.csv'); rows.append(('Тотожність: випадків', 1280, len(D), 'ТАК' if len(D) == 1280 else 'НІ')); rows.append(('Тотожність: max|Δ|, ≤2,2e-16', 2.2e-16, float(D.abs_err.max()), 'ТАК' if D.abs_err.max() <= 2.3e-16 else 'НІ'))
+    g = pd.read_csv('results/deg_check.csv').groupby('group').mean(numeric_only=True)
     for gg, col, t in [('BA','kH_posA',19.68),('BA','kH_negA',9.03),('BA','kH_posB',39.86),('BA','kH_negB',13.16),('WS','kG_pos',10.09),('WS','kH_posA',8.19),('WS','kH_negA',9.00)]: add(f'Ступені {gg} {col}', t, g.loc[gg,col], .006)
 except FileNotFoundError: pass
 bad = [r for r in rows if r[3] != 'ТАК']

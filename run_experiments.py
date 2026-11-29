@@ -1,14 +1,3 @@
-"""
-run_experiments.py -- серії експериментів. Запуск:  python run_experiments.py S1 [повторів]
-
- S1  чотири моделі, n = 2000, однакові n і m (середній ступінь 10)
- S2  зміна ОДНОГО параметра: WS (імовірність перепідключення p), SBM (відношення p_in/p_out)
- S3  вплив розміру: n = 500 ... 16000, чотири моделі, середній ступінь 10
- S4  реальні мережі (додаткова серія)
-Seed-и (повтор r = 0..19):  граф 10000+r;  поділ ребер 20000+r;  розв'язання нічиїх 30000+r.
-Результат кожного повтору зберігається в results_<серія>.csv (довгий формат), а характеристики
-графів -- у graphs_<серія>.csv.
-"""
 import sys, os, time
 import numpy as np
 import pandas as pd
@@ -17,7 +6,7 @@ from evaluate import evaluate_graph
 from real_graphs import load_real, INFO
 
 REPS = 20
-HEAVY_REPEATS = 5     # Louvain і довжина шляху -- лише для перших 5 повторів кожного налаштування
+HEAVY_REPEATS = 5     
 SEED_G, SEED_S, SEED_T = 10000, 20000, 30000
 
 
@@ -43,7 +32,7 @@ def run_setting(series, group, param_name, param_value, n, make_graph, reps, out
 def main():
     series = sys.argv[1]
     reps = int(sys.argv[2]) if len(sys.argv) > 2 else REPS
-    out_res, out_gr = f"results_{series}.csv", f"graphs_{series}.csv"
+    out_res, out_gr = f"results/results_{series}.csv", f"results/graphs_{series}.csv"
     for f in (out_res, out_gr):
         if os.path.exists(f):
             os.remove(f)

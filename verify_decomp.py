@@ -1,4 +1,3 @@
-"""verify_decomp.py -- перевірка тотожності (2.9): AUC = (1+q+ - q-)/2 + q+ q- (a - 1/2) на даних сценарію A."""
 import numpy as np, pandas as pd, sys
 from sklearn.metrics import roc_auc_score
 from graphs import generate
@@ -34,4 +33,4 @@ for ser, model, pn, pv, kw in settings():
             rows.append(dict(series=ser, group=model, param=pv, repeat=r, algorithm=name,
                              q_pos=qp, q_neg=qn, a=a, auc=auc, auc_formula=pred, abs_err=abs(auc - pred)))
     print(ser, model, pn, pv, flush=True)
-    pd.DataFrame(rows).to_csv("decomp_check.csv", index=False)
+    pd.DataFrame(rows).to_csv("results/decomp_check.csv", index=False)

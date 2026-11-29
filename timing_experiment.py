@@ -1,11 +1,3 @@
-"""
-timing_experiment.py -- вимірювання часу алгоритмів у «тихому» режимі (без паралельних завдань).
-Для кожної моделі та розміру n (20 повторів, ті самі seed-и, що й в S3) міряємо час обчислення
-балів для пар сценарію A (2*K0 пар) двома реалізаціями:
-  sparse   -- наша векторизована реалізація на розріджених матрицях (predictors.py);
-  networkx -- готові функції NetworkX (common_neighbors, jaccard_coefficient, adamic_adar_index, ...).
-Результат: timing.csv (час усього набору пар і мікросекунди на пару).
-"""
 import time, numpy as np, pandas as pd, networkx as nx
 from graphs import generate
 from evaluate import split, random_negatives
@@ -37,4 +29,4 @@ for n in SIZES:
                     rows.append(dict(implementation=impl, algorithm=name, model=model, n=n, repeat=r,
                                      n_pairs=len(pairs), time_s=tt, us_per_pair=1e6 * tt / len(pairs)))
         print("n =", n, "готово", flush=True)
-        pd.DataFrame(rows).to_csv("timing.csv", index=False)
+        pd.DataFrame(rows).to_csv("results/timing.csv", index=False)
